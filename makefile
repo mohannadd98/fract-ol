@@ -6,7 +6,7 @@
 #    By: mabuqare  <mabuqare@student.42amman.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/16 22:23:56 by mabuqare          #+#    #+#              #
-#    Updated: 2025/12/04 13:31:30 by mabuqare         ###   ########.fr        #
+#    Updated: 2025/12/04 15:18:07 by mabuqare         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,11 +14,7 @@ NAME = fractol
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -O3
-MLXFLAGS = -Lminilibx-linux -lmlx -lXext -lX11
-
-
-MLX_DIR = minilibx-linux
-MLX_LIB = $(MLX_DIR)/libmlx.a
+MLXFLAGS = -lmlx -lXext -lX11 -lm
 
 SRCS = main.c \
        parse_input.c \
@@ -41,15 +37,12 @@ BONUS_SRCS = main_bonus.c \
 OBJS = $(SRCS:.c=.o)
 BONUS_OBJS = $(BONUS_SRCS:.c=.o)
 
-all: $(MLX_LIB) $(NAME)
-
-$(MLX_LIB):
-	@make -C $(MLX_DIR) --silent
+all: $(NAME)
 
 $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) $(MLXFLAGS) -o $(NAME)
 
-bonus: $(MLX_LIB) .bonus
+bonus: .bonus
 
 .bonus: $(BONUS_OBJS)
 	$(CC) $(CFLAGS) $(BONUS_OBJS) $(MLXFLAGS) -o $(NAME)
@@ -57,7 +50,6 @@ bonus: $(MLX_LIB) .bonus
 
 clean:
 	rm -f $(OBJS) $(BONUS_OBJS) .bonus
-	@make -C $(MLX_DIR) clean --silent
 
 fclean: clean
 	rm -f $(NAME)
